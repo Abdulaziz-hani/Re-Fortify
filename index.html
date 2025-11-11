@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re-Fortify</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Main Application (Visible by default) -->
+    <div id="mainApp" class="app-container" style="display: block;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button id="sidebarToggle" class="sidebar-toggle" type="button">☰</button>
+                <div class="logo">Re-Fortify</div>
+            </div>
+            <div class="header-search">
+                <input type="text" placeholder="Search..." class="search-input">
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="theme-toggle" title="Toggle Theme" type="button">🌙</button>
+                <div class="notifications">
+                    <button class="notification-btn" type="button">🔔</button>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-menu">
+                    <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    <div class="user-dropdown">
+                        <span id="userName">Admin User</span>
+                        <a href="#" onclick="event.preventDefault(); alert('Settings coming soon');">Settings</a>
+                        <a href="#" id="logoutBtn"
+                            onclick="event.preventDefault(); alert('Logout disabled for demo');">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-page="dashboard" onclick="event.preventDefault();">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="devices" onclick="event.preventDefault();">
+                        <span class="nav-icon">📱</span>
+                        <span class="nav-label">Device Management</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="events" onclick="event.preventDefault();">
+                        <span class="nav-icon">⚠️</span>
+                        <span class="nav-label">Events & Alerts</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="healing" onclick="event.preventDefault();">
+                        <span class="nav-icon">🔧</span>
+                        <span class="nav-label">Healing Actions</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="analytics" onclick="event.preventDefault();">
+                        <span class="nav-icon">📈</span>
+                        <span class="nav-label">Analytics & Reports</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="settings" onclick="event.preventDefault();">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-label">Settings</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <section id="dashboard" class="page active">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p>Real-time system overview</p>
+                    </div>
+
+                    <div class="summary-cards">
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Devices Online</h3>
+                                <span class="status-icon online">●</span>
+                            </div>
+                            <div class="card-value">125</div>
+                            <div class="card-change positive">+14% Inc</div>
+                        </div>
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Active Alerts</h3>
+                                <span class="status-icon alert">●</span>
+                            </div>
+                            <div class="card-value">8</div>
+                            <div class="card-change negative">-23% Dec</div>
+                        </div>
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Healing Actions Today</h3>
+                                <span class="status-icon success">●</span>
+                            </div>
+                            <div class="card-value">42</div>
+                            <div class="card-change positive">+8% Inc</div>
+                        </div>
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Network Health</h3>
+                                <span class="status-icon healthy">●</span>
+                            </div>
+                            <div class="card-value">87%</div>
+                            <div class="card-change positive">+5% Inc</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="card">
+                            <h3>System Metrics (Live)</h3>
+                            <div class="chart-placeholder">
+                                <canvas id="metricsChart" style="height: 250px;"></canvas>
+                                <div class="metrics-legend">
+                                    <span><span class="legend-dot" style="background: #3b82f6;"></span>CPU</span>
+                                    <span><span class="legend-dot" style="background: #10b981;"></span>Memory</span>
+                                    <span><span class="legend-dot" style="background: #f59e0b;"></span>Network</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Network Topology</h3>
+                            <div class="topology-diagram">
+                                <div class="gateway-group">
+                                    <div class="gateway">Gateway 1</div>
+                                    <div class="device-cluster">
+                                        <div class="device-box">D1</div>
+                                        <div class="device-box">D2</div>
+                                        <div class="device-box">D3</div>
+                                    </div>
+                                </div>
+                                <div class="gateway-group">
+                                    <div class="gateway">Gateway 2</div>
+                                    <div class="device-cluster">
+                                        <div class="device-box">D4</div>
+                                        <div class="device-box">D5</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Recent Events</h3>
+                        <div class="events-feed">
+                            <div class="event-item critical">
+                                <div class="event-icon">⚠️</div>
+                                <div class="event-details">
+                                    <p class="event-title">Critical: Device D5 - CPU Overload Detected</p>
+                                    <p class="event-time">5 minutes ago</p>
+                                </div>
+                                <span class="event-status">Auto-healed</span>
+                            </div>
+                            <div class="event-item warning">
+                                <div class="event-icon">⚠️</div>
+                                <div class="event-details">
+                                    <p class="event-title">Warning: Gateway 1 - High Memory Usage</p>
+                                    <p class="event-time">12 minutes ago</p>
+                                </div>
+                                <span class="event-status">Monitoring</span>
+                            </div>
+                            <div class="event-item info">
+                                <div class="event-icon">ℹ️</div>
+                                <div class="event-details">
+                                    <p class="event-title">Info: Firmware Update Completed - D2</p>
+                                    <p class="event-time">1 hour ago</p>
+                                </div>
+                                <span class="event-status">Success</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Device Management Page -->
+                <section id="devices" class="page">
+                    <div class="page-header">
+                        <h1>Device Management</h1>
+                    </div>
+
+                    <!-- Real-time Device Detection -->
+                    <div class="card">
+                        <h3>Real-time Device Detection</h3>
+                        <div class="real-time-devices">
+                            <div class="detection-controls">
+                                <button id="startDetection" class="btn btn-primary" type="button">Start
+                                    Detection</button>
+                                <button id="stopDetection" class="btn btn-secondary" type="button">Stop
+                                    Detection</button>
+                                <button id="scanNow" class="btn btn-info" type="button">Scan Now</button>
+                                <span class="detection-status" id="detectionStatus">Ready</span>
+                            </div>
+
+                            <div class="network-info">
+                                <div class="network-stats">
+                                    <span>Active Devices: <strong id="activeDeviceCount">0</strong></span>
+                                    <span>Network Range: <strong id="networkRange">192.168.1.0/24</strong></span>
+                                    <span>Last Scan: <strong id="lastScanTime">Never</strong></span>
+                                </div>
+                            </div>
+
+                            <div class="live-devices-grid" id="liveDevicesGrid">
+                                <div class="no-devices">No devices detected yet. Start detection to scan your network.
+                                </div>
+                            </div>
+
+                            <div class="detection-settings">
+                                <h4>Detection Settings</h4>
+                                <div class="settings-grid">
+                                    <div class="setting-item">
+                                        <label>Network Range:</label>
+                                        <input type="text" id="networkRangeInput" value="192.168.1.0/24"
+                                            placeholder="e.g., 192.168.1.0/24">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Scan Interval (seconds):</label>
+                                        <input type="number" id="scanInterval" value="30" min="10" max="300">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Ports to Scan:</label>
+                                        <input type="text" id="portsToScan" value="80,443,22,1883"
+                                            placeholder="e.g., 80,443,22">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Network Interface:</label>
+                                        <div style="display: flex; gap: 8px;">
+                                            <select id="networkInterface" style="flex: 1;">
+                                                <option value="">Select Network Interface</option>
+                                            </select>
+                                            <button type="button" id="refreshInterfaces"
+                                                class="btn-small btn-secondary">Refresh</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="saveSettings" class="btn btn-primary" type="button">Save Settings</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Events & Alerts Page -->
+                <section id="events" class="page">
+                    <div class="page-header">
+                        <h1>Events & Alerts</h1>
+                        <p>Live event stream with color-coded severity</p>
+                    </div>
+
+                    <div class="page-actions">
+                        <select class="filter-select">
+                            <option value="">Severity Level</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <select class="filter-select">
+                            <option value="">Device Type</option>
+                            <option value="sensor">Sensor</option>
+                            <option value="gateway">Gateway</option>
+                            <option value="controller">Controller</option>
+                        </select>
+                        <button class="btn btn-secondary" type="button">📥 Export</button>
+                    </div>
+
+                    <div class="alerts-container">
+                        <div class="alert-card critical">
+                            <div class="alert-header">
+                                <span class="alert-severity">CRITICAL</span>
+                                <span class="alert-time">5 min ago</span>
+                            </div>
+                            <h4>CPU Temperature Critical - Device D5</h4>
+                            <p><strong>Anomaly:</strong> CPU temperature exceeded 95°C</p>
+                            <p><strong>ML Confidence:</strong> 98.7%</p>
+                            <p><strong>Action Taken:</strong> Auto-restart initiated</p>
+                            <p><strong>Status:</strong> <span class="resolution-status resolved">Resolved</span></p>
+                        </div>
+
+                        <div class="alert-card high">
+                            <div class="alert-header">
+                                <span class="alert-severity">HIGH</span>
+                                <span class="alert-time">12 min ago</span>
+                            </div>
+                            <h4>Memory Leak Detected - Gateway 1</h4>
+                            <p><strong>Anomaly:</strong> Memory usage increasing at 2MB/min</p>
+                            <p><strong>ML Confidence:</strong> 94.2%</p>
+                            <p><strong>Action Taken:</strong> Escalation to admin</p>
+                            <p><strong>Status:</strong> <span class="resolution-status pending">Pending</span></p>
+                        </div>
+
+                        <div class="alert-card medium">
+                            <div class="alert-header">
+                                <span class="alert-severity">MEDIUM</span>
+                                <span class="alert-time">28 min ago</span>
+                            </div>
+                            <h4>Network Latency High - Device D2</h4>
+                            <p><strong>Anomaly:</strong> Latency increased to 450ms</p>
+                            <p><strong>ML Confidence:</strong> 87.5%</p>
+                            <p><strong>Action Taken:</strong> Connection reset performed</p>
+                            <p><strong>Status:</strong> <span class="resolution-status resolved">Resolved</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Healing Actions Page -->
+                <section id="healing" class="page">
+                    <div class="page-header">
+                        <h1>Self-Healing Actions History</h1>
+                        <p>Track all automated healing actions and recovery metrics</p>
+                    </div>
+
+                    <div class="metrics-row">
+                        <div class="metric-card">
+                            <div class="metric-label">Success Rate</div>
+                            <div class="metric-value">96.2%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Avg MTTR</div>
+                            <div class="metric-value">4.2 min</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Actions Today</div>
+                            <div class="metric-value">42</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Cost Saved</div>
+                            <div class="metric-value">$2,450</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Recent Healing Actions</h3>
+                        <table class="healing-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Device</th>
+                                    <th>Action Type</th>
+                                    <th>Status</th>
+                                    <th>Duration</th>
+                                    <th>Recovery Pattern</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-01-15 14:32</td>
+                                    <td>Device-005</td>
+                                    <td><span class="action-badge restart">Restart</span></td>
+                                    <td><span class="status-badge success">Success</span></td>
+                                    <td>2.3 min</td>
+                                    <td>Immediate Recovery</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 14:15</td>
+                                    <td>Gateway-002</td>
+                                    <td><span class="action-badge config">Config Push</span></td>
+                                    <td><span class="status-badge success">Success</span></td>
+                                    <td>1.8 min</td>
+                                    <td>Gradual Recovery</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 13:47</td>
+                                    <td>Device-003</td>
+                                    <td><span class="action-badge rollback">Rollback</span></td>
+                                    <td><span class="status-badge success">Success</span></td>
+                                    <td>5.1 min</td>
+                                    <td>Full Recovery</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Analytics & Reports Page -->
+                <section id="analytics" class="page">
+                    <div class="page-header">
+                        <h1>Analytics & Reports</h1>
+                        <p>Performance metrics and insights</p>
+                    </div>
+
+                    <div class="metrics-row">
+                        <div class="metric-card large">
+                            <div class="metric-label">Detection Accuracy</div>
+                            <div class="metric-value">97.4%</div>
+                            <div class="metric-trend positive">+2.1% from last month</div>
+                        </div>
+                        <div class="metric-card large">
+                            <div class="metric-label">Healing Success Rate</div>
+                            <div class="metric-value">96.2%</div>
+                            <div class="metric-trend positive">+1.5% from last month</div>
+                        </div>
+                        <div class="metric-card large">
+                            <div class="metric-label">Cost Savings (Monthly)</div>
+                            <div class="metric-value">$47,320</div>
+                            <div class="metric-trend positive">+$8,450 from last month</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Anomaly Trends</h3>
+                            <div class="chart-placeholder">
+                                <canvas id="trendChart" style="height: 250px;"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Device Reliability Ranking</h3>
+                            <div class="ranking-list">
+                                <div class="ranking-item">
+                                    <span class="ranking-badge">1</span>
+                                    <span>Gateway-001</span>
+                                    <span class="ranking-score">99.8%</span>
+                                </div>
+                                <div class="ranking-item">
+                                    <span class="ranking-badge">2</span>
+                                    <span>Device-042</span>
+                                    <span class="ranking-score">99.5%</span>
+                                </div>
+                                <div class="ranking-item">
+                                    <span class="ranking-badge">3</span>
+                                    <span>Device-015</span>
+                                    <span class="ranking-score">98.9%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Generate Report</h3>
+                        <div class="report-options">
+                            <button class="btn btn-secondary" type="button">📄 PDF Export</button>
+                            <button class="btn btn-secondary" type="button">📊 Excel Export</button>
+                            <button class="btn btn-secondary" type="button">📧 Email Report</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Page -->
+                <section id="settings" class="page">
+                    <div class="page-header">
+                        <h1>Settings</h1>
+                        <p>System configuration and preferences</p>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Authentication</h3>
+                            <div class="settings-item">
+                                <label>JWT Token Expiry (hours)</label>
+                                <input type="number" value="24">
+                            </div>
+                            <div class="settings-item">
+                                <label>Password Policy</label>
+                                <select>
+                                    <option>Strong (12+ chars)</option>
+                                    <option>Medium (8+ chars)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" type="button"
+                                onclick="alert('Settings saved!')">Save</button>
+                        </div>
+
+                        <div class="card">
+                            <h3>Notifications</h3>
+                            <div class="settings-item checkbox">
+                                <input type="checkbox" id="emailNotif" checked>
+                                <label for="emailNotif">Email Notifications</label>
+                            </div>
+                            <div class="settings-item checkbox">
+                                <input type="checkbox" id="smsNotif">
+                                <label for="smsNotif">SMS Alerts</label>
+                            </div>
+                            <div class="settings-item checkbox">
+                                <input type="checkbox" id="webhookNotif" checked>
+                                <label for="webhookNotif">Webhook Integration</label>
+                            </div>
+                            <button class="btn btn-primary" type="button"
+                                onclick="alert('Settings saved!')">Save</button>
+                        </div>
+
+                        <div class="card">
+                            <h3>Data Retention</h3>
+                            <div class="settings-item">
+                                <label>Event History (days)</label>
+                                <input type="number" value="90">
+                            </div>
+                            <div class="settings-item">
+                                <label>Metrics Retention (days)</label>
+                                <input type="number" value="30">
+                            </div>
+                            <button class="btn btn-primary" type="button"
+                                onclick="alert('Settings saved!')">Save</button>
+                        </div>
+
+                        <div class="card">
+                            <h3>MQTT Configuration</h3>
+                            <div class="settings-item">
+                                <label>Broker URL</label>
+                                <input type="text" value="mqtt.example.com:1883">
+                            </div>
+                            <div class="settings-item">
+                                <label>Connection Timeout (s)</label>
+                                <input type="number" value="30">
+                            </div>
+                            <button class="btn btn-primary" type="button"
+                                onclick="alert('Settings saved!')">Save</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
